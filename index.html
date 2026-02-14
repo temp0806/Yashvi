@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        /* 🎨 Visual Style: Soft, Romantic, Playful */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #fafafa;
+            /* Clean white-ish background */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            /* Prevent scrollbars during button chases */
+            position: relative;
+        }
+
+        /* Floating Hearts Animation Background */
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 182, 193, 0.4);
+            font-size: 2rem;
+            animation: floatUp 10s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-10vh) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* 🎯 The Main Card - Updated for "Proper Box" feel */
+        .card {
+            background: white;
+            /* Slightly tighter padding for a box feel */
+            padding: 35px 50px;
+            border-radius: 25px;
+            text-align: center;
+            /* Tighter shadow for better definition */
+            box-shadow: 0 8px 30px rgba(255, 105, 180, 0.3);
+            max-width: 500px;
+            width: 90%;
+            transition: transform 0.3s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        p.subtitle {
+            color: #d63384;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        /* Button Container - Perfectly Aligned */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            height: 60px;
+            /* Space for movement */
+        }
+
+        button {
+            width: 200px;
+            padding: 12px 0;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        /* 💕 YES Button - Updated to "Pink Shad Color" */
+        #yesBtn {
+            /* A softer, brighter pink closer to the shadow color */
+            background-color: #ff6b81;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 129, 0.4);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #e84a61;
+            /* Slightly darker on hover */
+        }
+
+        /* 😈 NO Button */
+        #noBtn {
+            background-color: #e0e0e0;
+            /* Light gray */
+            color: #555;
+            position: relative;
+            /* Allows free movement */
+        }
+
+        /* The Hidden Romantic Message */
+        #successMessage {
+            display: none;
+            color: #444;
+            animation: fadeIn 1s ease;
+        }
+
+        #successMessage h2 {
+            color: #ff6b81;
+        }
+
+        #successMessage p {
+            line-height: 1.6;
+            font-size: 1.1rem;
+            margin-top: 15px;
+        }
+
+        .tease-text {
+            font-size: 0.9rem;
+            color: #888;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        .success-gif {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px #ff6b81;
+        }
+
+        /* The funny teasing message for the No click */
+        #teaseMessage {
+            position: absolute;
+            bottom: -40px;
+            left: 0;
+            right: 0;
+            color: #ff6b81;
+            font-weight: bold;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="bg-container"></div>
+
+    <div class="card">
+        <h1 id="question">Yashvi 💕</h1>
+        <p class="subtitle" id="subtitle">Will you be my Valentine?</p>
+
+        <div class="buttons" id="btnContainer">
+            <button id="yesBtn">Yes 💖</button>
+            <button id="noBtn">No 🙈</button>
+        </div>
+
+        <div id="teaseMessage"></div>
+
+        <div id="successMessage">
+            <img src="https://media.tenor.com/3Yml0nL4aBwAAAAm/cosytales-love.webp" alt="Love Bears"
+                class="success-gif">
+            <h2>Yay! I knew it! 🥰</h2>
+            <p>
+                There's no one else I'd rather annoy with my love than you.
+                You bring so much warmth and happiness into my life.
+                Thank you for choosing me, today and every day.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const btnContainer = document.getElementById('btnContainer');
+        const question = document.getElementById('question');
+        const subtitle = document.getElementById('subtitle');
+        const successMessage = document.getElementById('successMessage');
+        const teaseMessage = document.getElementById('teaseMessage');
+
+        // 😈 Funny phrases for the NO button
+        const noTexts = [
+            "Nice try 😏",
+            "Almost 😜",
+            "Nope 😌",
+            "Not happening 💅",
+            "Think again 😘",
+            "Keep trying 💕",
+            "So close 🙈",
+            "Maybe later? 😇",
+            "Wrong button 💖",
+            "Try the other one 😉"
+        ];
+
+        // 🏃 Movement Logic
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('click', moveButton); // In case she actually clicks it on mobile/fast click
+
+        function moveButton() {
+            // 1. Get container dimensions
+            const containerRect = document.querySelector('.card').getBoundingClientRect();
+
+            // 2. Calculate random position within the card limits (roughly)
+            // We multiply by slightly less than width to keep it somewhat contained but jumpy
+            const x = (Math.random() - 0.5) * 300;
+            const y = (Math.random() - 0.5) * 300;
+
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+            // ✏️ Change text
+            const randomText = noTexts[Math.floor(Math.random() * noTexts.length)];
+            noBtn.innerText = randomText;
+
+            // 🐢 Interaction: If she chases it, clear the "ohh cutie" message
+            teaseMessage.style.opacity = '0';
+        }
+
+        // ❌ Click Interaction (If she manages to click NO)
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault(); // Stop default button behavior
+            moveButton(); // Move it away immediately
+
+            // Show the specific message defined in the summary
+            teaseMessage.innerText = "Ohh cutie 😌 please try again";
+            teaseMessage.style.opacity = '1';
+        });
+
+        // 💕 YES Interaction
+        yesBtn.addEventListener('click', () => {
+            // Hide buttons
+            btnContainer.style.display = 'none';
+            // Hide Question and Subtitle
+            question.style.display = 'none';
+            subtitle.style.display = 'none';
+            // Show romantic message
+            successMessage.style.display = 'block';
+
+            // Trigger confetti or extra hearts could go here
+            createHearts(20); // Burst of hearts
+        });
+
+        // 🚀 Immediate hearts on load (with negative delay to appear already floating)
+        function initHearts() {
+            const container = document.getElementById('bg-container');
+            for (let i = 0; i < 50; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('bg-heart');
+                heart.innerHTML = '💗   💖';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 5 + 5 + 's';
+                heart.style.fontSize = Math.random() * 2 + 1 + 'rem';
+
+                // Fast-forward animation
+                heart.style.animationDelay = (Math.random() * -10) + 's';
+
+                container.appendChild(heart);
+
+                setTimeout(() => heart.remove(), 1000000000);
+            }
+        }
+        initHearts();
+
+    </script>
+</body>
+
+</html>
